@@ -6996,6 +6996,12 @@ body.dark-mode .btn-reminder-popup-ok:hover {
     margin-bottom: 12px;
 }
 
+.tools-nav-grid.tools-nav-single.tools-nav-multi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
 .tools-nav-single .tool-nav-card {
     display: inline-flex;
     align-items: center;
@@ -7003,9 +7009,15 @@ body.dark-mode .btn-reminder-popup-ok:hover {
     padding: 6px 12px;
     border-radius: 8px;
     background: var(--bg-card);
-    border: 1px solid var(--accent);
+    border: 1px solid var(--line);
     box-shadow: none;
     cursor: pointer;
+}
+
+.tools-nav-single .tool-nav-card.active {
+    border-color: var(--accent);
+    background: var(--bg-elevated);
+    box-shadow: 0 4px 14px rgba(0, 210, 180, 0.12), inset 0 0 0 1px var(--accent);
 }
 
 .tools-nav-single .tool-card-icon-wrap {
@@ -9938,6 +9950,433 @@ body.dark-mode .user-name-modal-input:focus {
 .btn-user-name-cancel:hover {
   background: rgba(148, 163, 184, 0.1);
   color: var(--text-primary, #0f172a);
+}
+
+/* ==========================================
+   CORVIA CANCELLATION PDF GENERATOR STYLES
+   ========================================== */
+.corvia-locked-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.corvia-locked-panel-header {
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.corvia-locked-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+}
+
+@media (max-width: 640px) {
+  .corvia-locked-grid,
+  .corvia-two-col-inputs {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+.corvia-locked-field label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.corvia-input-locked,
+body.dark-mode .corvia-input-locked,
+body:not(.dark-mode) .corvia-input-locked {
+  opacity: 0.85;
+  cursor: not-allowed !important;
+  user-select: text;
+  height: 30px !important;
+  font-size: 0.78rem !important;
+}
+
+body.dark-mode .corvia-input-locked {
+  background: rgba(15, 23, 42, 0.5) !important;
+  border-color: rgba(148, 163, 184, 0.2) !important;
+  color: #cbd5e1 !important;
+  -webkit-text-fill-color: #cbd5e1 !important;
+}
+
+body:not(.dark-mode) .corvia-input-locked {
+  background: #f1f5f9 !important;
+  border-color: #cbd5e1 !important;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+.corvia-date-input-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.corvia-date-input-row .tool-input {
+  flex: 1;
+}
+
+.corvia-calendar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  color: var(--text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--t-fast) var(--ease);
+}
+
+.corvia-calendar-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.corvia-hidden-date-picker {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.corvia-two-col-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* Live Paper Sheet Preview Matching Exact 612 x 792 Corvia Template */
+.corvia-sheet-paper {
+  position: relative;
+  background: #ffffff;
+  color: #000000;
+  width: 100%;
+  max-width: 530px;
+  aspect-ratio: 612 / 792;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  font-family: 'Calibri', 'Segoe UI', Arial, sans-serif;
+  container-type: inline-size;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.corvia-tpl-logo {
+  position: absolute;
+  left: 8.33%;
+  top: 0%;
+  width: 14.2%;
+  height: 6.3%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.corvia-tpl-frame {
+  position: absolute;
+  left: 8.3%;
+  top: 6.87%;
+  width: 74.29%;
+  height: 71.59%;
+  border: 2px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-title-bar {
+  position: absolute;
+  left: 16.11%;
+  top: 2.55%;
+  width: 68.14%;
+  height: 2.6%;
+  background: #050505;
+  color: #ffffff;
+  border: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1.95cqw;
+  letter-spacing: 0.01em;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-meta-table {
+  position: absolute;
+  left: 4.78%;
+  top: 7.68%;
+  width: 90.79%;
+  height: 17.93%;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #000000;
+  border-left: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-meta-row {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  border-bottom: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-meta-label {
+  width: 25%;
+  border-right: 1px solid #000000;
+  padding: 0 0.7cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.75cqw;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-meta-value {
+  width: 75%;
+  border-right: 1px solid #000000;
+  padding: 0 0.8cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.62cqw;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-select-req {
+  position: absolute;
+  left: 4.78%;
+  top: 30.73%;
+  width: 56.74%;
+  height: 2.56%;
+  display: flex;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-select-req-label {
+  width: 40%;
+  border-right: 1px solid #000000;
+  padding: 0 0.7cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.75cqw;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-select-req-val {
+  width: 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.75cqw;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-cb-section {
+  position: absolute;
+  left: 4.78%;
+  top: 38.41%;
+  width: 79.44%;
+  height: 10.24%;
+  display: flex;
+  flex-direction: column;
+}
+
+.corvia-tpl-cb-row {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.corvia-tpl-cb-group {
+  width: 42.86%;
+  display: flex;
+  border-left: 1px solid #000000;
+  border-right: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  cursor: pointer;
+  user-select: none;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-cb-row:first-child .corvia-tpl-cb-group {
+  border-top: 1px solid #000000;
+}
+
+.corvia-tpl-cb-group:hover {
+  background: rgba(59, 130, 246, 0.06);
+}
+
+.corvia-tpl-cb-box-cell {
+  width: 33.33%;
+  border-right: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  padding-left: 1.1cqw;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-cb-inner {
+  width: 55.2%;
+  height: 68.5%;
+  background: #ffffff;
+  border: 1px solid #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35cqw;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-cb-label-cell {
+  width: 66.67%;
+  padding: 0 0.6cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.72cqw;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-dates-label {
+  position: absolute;
+  left: 7.4%;
+  top: 56.45%;
+  font-size: 1.75cqw;
+  color: #000000;
+}
+
+.corvia-tpl-dates-box {
+  position: absolute;
+  left: 16.13%;
+  top: 53.78%;
+  width: 79.44%;
+  height: 7.68%;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-dates-row {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+.corvia-tpl-dates-key {
+  width: 28.57%;
+  border-right: 1px solid #000000;
+  padding: 0 0.7cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.75cqw;
+  color: #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-dates-val {
+  width: 71.43%;
+  padding: 0 0.8cqw;
+  display: flex;
+  align-items: center;
+  font-size: 1.62cqw;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-dates-gray-bar {
+  flex: 1;
+  background: #818181;
+  border-top: 1px solid #000000;
+  border-bottom: 1px solid #000000;
+  box-sizing: border-box;
+}
+
+.corvia-tpl-sig-row {
+  position: absolute;
+  left: 4.76%;
+  width: 90.84%;
+  display: flex;
+  justify-content: space-between;
+}
+
+.corvia-tpl-sig-row.row-1 {
+  top: 72.0%;
+}
+
+.corvia-tpl-sig-row.row-2 {
+  top: 84.8%;
+}
+
+.corvia-tpl-sig-col {
+  width: 37.54%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.corvia-tpl-sig-date-val {
+  min-height: 2.2cqw;
+  font-size: 1.62cqw;
+  color: #000000;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.25cqw;
+  white-space: nowrap;
+}
+
+.corvia-tpl-sig-col.left {
+  padding-top: 2.2cqw;
+}
+
+.corvia-tpl-sig-line {
+  width: 100%;
+  border-top: 1px solid #000000;
+}
+
+.corvia-tpl-sig-label {
+  font-size: 1.75cqw;
+  color: #000000;
+  margin-top: 0.35cqw;
+  text-align: center;
 }
 
 /* ============================================================

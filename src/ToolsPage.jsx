@@ -4,6 +4,7 @@ import {
   saveOrDownloadCloseAccountPdf,
   getDefaultCheckboxState
 } from './closeAccountPdfGenerator';
+import CorviaCancellationTool from './CorviaCancellationTool';
 
 export default function ToolsPage({ onBackToDashboard }) {
   // Currently active tool inside the Tools Hub
@@ -210,10 +211,18 @@ export default function ToolsPage({ onBackToDashboard }) {
       </div>
 
       {/* Tools Hub Navigation Cards */}
-      <div className="tools-nav-grid tools-nav-single">
+      <div className="tools-nav-grid tools-nav-single tools-nav-multi">
         <div
           className={`tool-nav-card ${activeTool === 'close-account-pdf' ? 'active' : ''}`}
           onClick={() => setActiveTool('close-account-pdf')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setActiveTool('close-account-pdf');
+            }
+          }}
         >
           <div className="tool-card-icon-wrap" style={{ background: 'rgba(37, 99, 235, 0.15)', color: '#3b82f6' }}>
             <i className="bi bi-file-earmark-pdf-fill"></i>
@@ -224,7 +233,39 @@ export default function ToolsPage({ onBackToDashboard }) {
             </div>
           </div>
         </div>
+
+        <div
+          className={`tool-nav-card ${activeTool === 'corvia-cancellation-pdf' ? 'active' : ''}`}
+          onClick={() => setActiveTool('corvia-cancellation-pdf')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setActiveTool('corvia-cancellation-pdf');
+            }
+          }}
+        >
+          <div className="tool-card-icon-wrap" style={{ background: 'rgba(16, 185, 129, 0.15)', color: '#10b981' }}>
+            <i className="bi bi-file-earmark-x-fill"></i>
+          </div>
+          <div className="tool-card-info">
+            <div className="tool-card-title-row">
+              <h4>Corvia Cancellation PDF</h4>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Active Tool View: Corvia Cancellation PDF Generator */}
+      {activeTool === 'corvia-cancellation-pdf' && (
+        <CorviaCancellationTool
+          directoryHandle={directoryHandle}
+          savedFolderName={savedFolderName}
+          onOpenFolderSettings={() => setShowFolderSettings(true)}
+          showToast={showToast}
+        />
+      )}
 
       {/* Active Tool View: Close Account PDF Generator */}
       {activeTool === 'close-account-pdf' && (

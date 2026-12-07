@@ -113,10 +113,28 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-03-v2280",
+    version: "v2.28.0",
+    date: "December 3 2026",
+    isLatest: true,
+    badge: "NEW TOOL",
+    title: "Tools: Corvia Cancellation PDF Generator",
+    summary: "Added the new Corvia Cancellation PDF Generator under the Tools tab, preserving the original Corvia Cancellation/Seasonal Request template layout with contact presets, locked ISO fields, default Other selection, direct live preview checkbox toggling, and automatic date synchronization.",
+    items: [
+      {
+        type: "feature",
+        icon: "bi-file-earmark-x-fill",
+        title: "Corvia Cancellation PDF Generator",
+        desc: "Select Charles or Adrienne to auto-populate ISO Contact Name & Email, lock Vitreous Alliance & 888-342-1134 in the PDF, enter Merchant DBA & MID, toggle checkboxes directly on the live preview (Other checked by default), and auto-sync all 4 PDF date fields from a single date input.",
+        tag: "New Tool"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-02-v22714",
     version: "v2.27.14",
     date: "December 2 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "HEADER BANNER",
     title: "Welcome to the Team, Anthony!",
     summary: "Anthony's welcome poster is now featured in the dashboard slideshow.",
@@ -4322,7 +4340,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.27.14';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.28.0';
 
   return (
     <div className="announcement-page">
@@ -4665,11 +4683,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.27.14">
+          <div className="logo" title="PH Portal v2.28.0">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.27.14</span>
+              <span className="logo-version">v2.28.0</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -7046,7 +7064,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.14';
+      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7062,7 +7080,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.14';
+      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);

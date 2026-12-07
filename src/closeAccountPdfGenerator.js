@@ -127,7 +127,7 @@ let cachedCalibriReg = null;
 let cachedCalibriBold = null;
 let fontLoadPromise = null;
 
-function arrayBufferToBase64(buffer) {
+export function arrayBufferToBase64(buffer) {
   let binary = '';
   const bytes = new Uint8Array(buffer);
   const len = bytes.byteLength;
@@ -206,6 +206,31 @@ if (typeof window !== 'undefined') {
  * @param {Object} [options.fonts] - Preloaded font base64 objects { reg, bold }
  * @returns {jsPDF} The jsPDF document instance
  */
+/**
+ * Registers Calibri Regular & Bold fonts on a jsPDF instance if available.
+ * Returns the active font family name ('Calibri' or 'helvetica').
+ */
+export function applyCalibriFont(doc, fonts = null) {
+  const activeFonts =
+    fonts ||
+    (cachedCalibriReg && cachedCalibriBold
+      ? { reg: cachedCalibriReg, bold: cachedCalibriBold }
+      : null);
+
+  if (activeFonts?.reg && activeFonts?.bold) {
+    try {
+      doc.addFileToVFS('Calibri-Regular.ttf', activeFonts.reg);
+      doc.addFont('Calibri-Regular.ttf', 'Calibri', 'normal');
+      doc.addFileToVFS('Calibri-Bold.ttf', activeFonts.bold);
+      doc.addFont('Calibri-Bold.ttf', 'Calibri', 'bold');
+      return 'Calibri';
+    } catch (e) {
+      return 'helvetica';
+    }
+  }
+  return 'helvetica';
+}
+
 export function buildCloseAccountPdf({
   processor = 'NASHVILLE',
   reason = '',
@@ -217,20 +242,7 @@ export function buildCloseAccountPdf({
     format: 'letter', // 612 x 792 pt
   });
 
-  let fontFamily = 'helvetica';
-  const activeFonts = fonts || (cachedCalibriReg && cachedCalibriBold ? { reg: cachedCalibriReg, bold: cachedCalibriBold } : null);
-
-  if (activeFonts?.reg && activeFonts?.bold) {
-    try {
-      doc.addFileToVFS('Calibri-Regular.ttf', activeFonts.reg);
-      doc.addFont('Calibri-Regular.ttf', 'Calibri', 'normal');
-      doc.addFileToVFS('Calibri-Bold.ttf', activeFonts.bold);
-      doc.addFont('Calibri-Bold.ttf', 'Calibri', 'bold');
-      fontFamily = 'Calibri';
-    } catch (e) {
-      fontFamily = 'helvetica';
-    }
-  }
+  const fontFamily = applyCalibriFont(doc, fonts);
 
   const defaultChecked = getDefaultCheckboxState(processor);
   const isItemChecked = (itemId) => {
@@ -398,23 +410,14 @@ export async function generateCloseAccountPdfBlob({
 }
 
 /**
- * Saves or downloads the PDF based on the directory handle or fallback download
+ * Saves a jsPDF document directly into a File System Access directory handle,
+ * falling back to standard browser download.
  */
-export async function saveOrDownloadCloseAccountPdf({
-  processor = 'NASHVILLE',
-  reason = '',
-  checkedItems = null,
-  fileName = 'Close_Account_NASHVILLE.pdf',
-  dirHandle = null
-}) {
+export async function savePdfDocument(doc, fileName, dirHandle = null) {
   const safeFileName = fileName.trim().toLowerCase().endsWith('.pdf')
     ? fileName.trim()
     : `${fileName.trim()}.pdf`;
 
-  const fonts = await loadCalibriFonts();
-  const doc = buildCloseAccountPdf({ processor, reason, checkedItems, fonts });
-
-  // If a directory handle is configured (File System Access API)
   if (dirHandle && typeof dirHandle.getFileHandle === 'function') {
     try {
       const blob = doc.output('blob');
@@ -428,7 +431,6 @@ export async function saveOrDownloadCloseAccountPdf({
     }
   }
 
-  // Standard browser download using jsPDF native save
   try {
     doc.save(safeFileName);
   } catch (err) {
@@ -446,4 +448,19 @@ export async function saveOrDownloadCloseAccountPdf({
   }
 
   return { success: true, method: 'download', fileName: safeFileName };
+}
+
+/**
+ * Saves or downloads the PDF based on the directory handle or fallback download
+ */
+export async function saveOrDownloadCloseAccountPdf({
+  processor = 'NASHVILLE',
+  reason = '',
+  checkedItems = null,
+  fileName = 'Close_Account_NASHVILLE.pdf',
+  dirHandle = null
+}) {
+  const fonts = await loadCalibriFonts();
+  const doc = buildCloseAccountPdf({ processor, reason, checkedItems, fonts });
+  return savePdfDocument(doc, fileName, dirHandle);
 }
