@@ -113,10 +113,71 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-14-v2292",
+    version: "v2.29.2",
+    date: "December 14 2026",
+    isLatest: true,
+    badge: "TOOLS FIX",
+    title: "PDF Generators: Independent Save Directory Per Tool",
+    summary: "Separated Save Folder Settings across Close Account PDF, Corvia Cancellation PDF, and Patel Processing PDF so each tool remembers its own destination folder independently.",
+    items: [
+      {
+        type: "fix",
+        icon: "bi-folder-check",
+        title: "Isolated Folder Preferences",
+        desc: "Each PDF generator stores its own folder name and directory handle in browser storage without overwriting the other tools.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-14-v2291",
+    version: "v2.29.1",
+    date: "December 14 2026",
+    isLatest: false,
+    badge: "UI REFINEMENT",
+    title: "Patel Processing PDF: Streamlined Form Controls",
+    summary: "Removed Shipping Address and Billing Information input sections from the Patel Processing PDF form while preserving the full original Order Form PDF template layout and interactive checkboxes.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-sliders",
+        title: "Streamlined Form Fields",
+        desc: "Simplified the Patel Processing form to Order & Merchant Information, Vars Sheet Details, Sign-Off & Notes, and PDF File Name.",
+        tag: "Patel PDF"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-07-v2290",
+    version: "v2.29.0",
+    date: "December 7 2026",
+    isLatest: false,
+    badge: "NEW TOOL",
+    title: "Tools: Patel Processing PDF Generator",
+    summary: "Added the new Patel Processing PDF Generator under the Tools tab matching the official Patel Processing Order Form template with full field editability and live MID merchant lookup.",
+    items: [
+      {
+        type: "feature",
+        icon: "bi-file-earmark-text-fill",
+        title: "Patel Processing PDF Generator",
+        desc: "Fill out Order & Merchant Info, Shipping Address, Billing Information, Vars Sheet Details, Sign-Off, and Notes with live preview and instant PDF generation.",
+        tag: "New Tool"
+      },
+      {
+        type: "feature",
+        icon: "bi-search",
+        title: "Automatic MID Merchant Lookup",
+        desc: "Entering or selecting an MID automatically fills DBA Name, DBA Address, and Phone Number at the top of the PDF while keeping all Shipping Address fields independent and editable.",
+        tag: "Auto-Fill"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-03-v2280",
     version: "v2.28.0",
     date: "December 3 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "NEW TOOL",
     title: "Tools: Corvia Cancellation PDF Generator",
     summary: "Added the new Corvia Cancellation PDF Generator under the Tools tab, preserving the original Corvia Cancellation/Seasonal Request template layout with contact presets, locked ISO fields, default Other selection, direct live preview checkbox toggling, and automatic date synchronization.",
@@ -3999,8 +4060,8 @@ function NewReminderNotificationModal({ reminder, onConfirm }) {
 
   return (
     <div className="update-modal-overlay" onClick={() => onConfirm(doNotShowAgain)}>
-      <div 
-        className="update-modal-card reminder-popup-card" 
+      <div
+        className="update-modal-card reminder-popup-card"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
@@ -4084,7 +4145,7 @@ function TidTemplatesModal({ onClose }) {
       } else {
         alert(`${device} Template copied!`);
       }
-      onClose(); 
+      onClose();
     });
   };
 
@@ -4097,8 +4158,8 @@ function TidTemplatesModal({ onClose }) {
         </div>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '10px' }}>
           {Object.keys(TID_TEMPLATES).map((device) => (
-            <button 
-              key={device} 
+            <button
+              key={device}
               onClick={() => copySpecificTemplate(device)}
               style={{ padding: '12px 10px', backgroundColor: 'var(--accent-color, #1a6d9f)', color: '#fff', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold', textAlign: 'center', transition: 'background-color 0.2s', fontSize: '0.85em' }}
               onMouseOver={(e) => e.target.style.opacity = '0.8'}
@@ -4132,7 +4193,7 @@ function BreakScheduleModal({ onClose }) {
           </div>
           <button onClick={onClose} className="break-close-btn icon-close" aria-label="Close break schedule" title="Close"><i className="bi bi-x-lg" aria-hidden="true"></i></button>
         </div>
-        
+
         <div style={{ padding: '24px' }}>
           <div className="info-box">
             <i className="bi bi-lightbulb info-box-icon" aria-hidden="true"></i>
@@ -4155,11 +4216,11 @@ function BreakScheduleModal({ onClose }) {
                       </span>
                     </div>
                   </div>
-                  
+
                   <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
                     {BREAK_SCHEDULE[day].map((slot, i) => (
                       <div key={i} className="break-slot">
-                        <strong className="slot-person">{slot.person}</strong> 
+                        <strong className="slot-person">{slot.person}</strong>
                         <span className="slot-time">
                           {slot.time}
                         </span>
@@ -4183,9 +4244,9 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
   const filteredAnnouncements = ANNOUNCEMENTS_DATA.map(rel => {
     const matchingItems = rel.items.filter(item => {
       const matchesFilter = filter === 'all' || item.type === filter;
-      const matchesSearch = !search.trim() || 
-        item.title.toLowerCase().includes(search.toLowerCase()) || 
-        item.desc.toLowerCase().includes(search.toLowerCase()) || 
+      const matchesSearch = !search.trim() ||
+        item.title.toLowerCase().includes(search.toLowerCase()) ||
+        item.desc.toLowerCase().includes(search.toLowerCase()) ||
         rel.title.toLowerCase().includes(search.toLowerCase());
       return matchesFilter && matchesSearch;
     });
@@ -4202,8 +4263,8 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
             <p className="panel-subtitle">Explore latest features, enhancements, and workflow improvements.</p>
           </div>
           {onOpenModal && (
-            <button 
-              type="button" 
+            <button
+              type="button"
               className="btn btn-sm btn-outline-secondary"
               onClick={onOpenModal}
               title="Open in Fullscreen Modal"
@@ -4254,36 +4315,36 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
         </div>
 
         <div className="announcement-filter-chips" role="group" aria-label="Filter updates by category">
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${filter === 'all' ? 'active' : ''}`}
             onClick={() => setFilter('all')}
           >
             All Updates
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${filter === 'warning' ? 'active' : ''}`}
             onClick={() => setFilter('warning')}
           >
             ⚠️ Notices
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${filter === 'feature' ? 'active' : ''}`}
             onClick={() => setFilter('feature')}
           >
             ✨ New Features
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${filter === 'improvement' ? 'active' : ''}`}
             onClick={() => setFilter('improvement')}
           >
             🚀 Improvements
           </button>
-          <button 
-            type="button" 
+          <button
+            type="button"
             className={`filter-chip ${filter === 'ui' ? 'active' : ''}`}
             onClick={() => setFilter('ui')}
           >
@@ -4340,7 +4401,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.28.0';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.29.2';
 
   return (
     <div className="announcement-page">
@@ -4352,9 +4413,9 @@ function AnnouncementPage({ onBackToDashboard }) {
           <h1>System Announcements</h1>
           <p className="panel-subtitle">Official release updates, new tools, and upcoming platform improvements.</p>
         </div>
-        <button 
-          type="button" 
-          className="announcement-back-btn" 
+        <button
+          type="button"
+          className="announcement-back-btn"
           onClick={onBackToDashboard}
           title="Return to Ticketing Dashboard"
         >
@@ -4405,7 +4466,7 @@ function AnnouncementModal({ onClose }) {
             <i className="bi bi-x-lg" aria-hidden="true"></i>
           </button>
         </div>
-        
+
         <div style={{ padding: '24px' }}>
           <AnnouncementPanel />
         </div>
@@ -4562,10 +4623,10 @@ function SidebarBreakCard() {
 // ✅ SIDEBAR & NAVIGATION
 // ==========================================
 
-function Sidebar({ 
-  isCollapsed, 
-  onToggleCollapse, 
-  onOpenTemplates, 
+function Sidebar({
+  isCollapsed,
+  onToggleCollapse,
+  onOpenTemplates,
   onOpenBreakSchedule,
   currentView = 'dashboard',
   onSelectView,
@@ -4581,7 +4642,7 @@ function Sidebar({
     try {
       const saved = localStorage.getItem('sidebar_secret_open');
       if (saved !== null) return saved === 'true';
-    } catch {}
+    } catch { }
     return false;
   });
 
@@ -4597,7 +4658,7 @@ function Sidebar({
       const next = !prev;
       try {
         localStorage.setItem('sidebar_secret_open', next ? 'true' : 'false');
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -4607,7 +4668,7 @@ function Sidebar({
       try {
         const summary = getPendingTasksSummary();
         setPendingCount(summary.pending);
-      } catch (e) {}
+      } catch (e) { }
     };
     updatePendingCount();
     window.addEventListener('storage', updatePendingCount);
@@ -4683,11 +4744,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.28.0">
+          <div className="logo" title="PH Portal v2.29.2">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.28.0</span>
+              <span className="logo-version">v2.29.2</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -4717,13 +4778,13 @@ function Sidebar({
         {/* Collapsible content on mobile: Nav, Break Card, User foot, Gemini Key */}
         <div className={`sidebar-collapse-content ${isMobileView && !isMobileNavOpen ? 'is-closed' : 'is-open'}`}>
           <nav className={`nav-list ${isMobileView && !isMobileNavOpen ? 'nav-list-collapsed' : 'nav-list-open'}`} aria-label="Primary">
-            <button 
-              className={`nav-item ${currentView === 'dashboard' ? 'active' : ''}`} 
+            <button
+              className={`nav-item ${currentView === 'dashboard' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
                 onSelectView && onSelectView('dashboard');
                 window.switchToTab && window.switchToTab('creditcard');
-              })} 
-              aria-current={currentView === 'dashboard' ? 'page' : undefined} 
+              })}
+              aria-current={currentView === 'dashboard' ? 'page' : undefined}
               title="Dashboard"
             >
               <i className="bi bi-speedometer2 me-2" aria-hidden="true"></i>
@@ -4740,7 +4801,7 @@ function Sidebar({
             </button>
 
             {/* Dedicated Announcement Tab */}
-            <button 
+            <button
               className={`nav-item ${currentView === 'announcement' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
                 onSelectView && onSelectView('announcement');
@@ -4754,7 +4815,7 @@ function Sidebar({
             </button>
 
             {/* Dedicated Pending Tasks Tab */}
-            <button 
+            <button
               id="nav-pending-tasks"
               className={`nav-item ${currentView === 'pending' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
@@ -4774,7 +4835,7 @@ function Sidebar({
             </button>
 
             {/* Dedicated Shift Report Tab */}
-            <button 
+            <button
               className={`nav-item ${currentView === 'shift-report' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
                 onSelectView && onSelectView('shift-report');
@@ -4788,7 +4849,7 @@ function Sidebar({
             </button>
 
             {/* Dedicated Schedule Plotting Tab */}
-            <button 
+            <button
               id="nav-schedule-plotting"
               className={`nav-item ${currentView === 'schedule' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
@@ -4804,8 +4865,8 @@ function Sidebar({
             </button>
 
             {/* Tools Tab */}
-                        {/* Dedicated Knowledge Base Tab */}
-            <button 
+            {/* Dedicated Knowledge Base Tab */}
+            <button
               id="nav-knowledge-base"
               className={`nav-item ${currentView === 'knowledge-base' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
@@ -4819,7 +4880,7 @@ function Sidebar({
               <span className="nav-text">Knowledge Base</span>
             </button>
 
-            <button 
+            <button
               id="nav-tools"
               className={`nav-item ${currentView === 'tools' ? 'active' : ''}`}
               onClick={() => handleNavAction(() => {
@@ -4836,7 +4897,7 @@ function Sidebar({
 
             {/* 🔒 Secret Tab with Dropdown for Music */}
             <div className={`nav-secret-group ${isSecretOpen ? 'is-open' : ''}`}>
-              <button 
+              <button
                 id="nav-secret-toggle"
                 type="button"
                 className={`nav-item nav-secret-toggle ${currentView === 'youtube' ? 'has-active-child' : ''} ${isSecretOpen ? 'is-expanded' : ''}`}
@@ -4852,7 +4913,7 @@ function Sidebar({
                 }}
                 aria-expanded={isSecretOpen}
                 title={
-                  isCollapsed 
+                  isCollapsed
                     ? (isYouTubePlaying ? "Secret: Music (Playing)" : isYouTubePaused ? "Secret: Music (Paused)" : "Secret: Music")
                     : (isSecretOpen ? "Collapse Secret Menu" : "Expand Secret Menu")
                 }
@@ -4873,7 +4934,7 @@ function Sidebar({
               {/* Submenu Dropdown containing Music */}
               {isSecretOpen && !isCollapsed && (
                 <div className="nav-secret-dropdown">
-                  <button 
+                  <button
                     id="nav-youtube"
                     className={`nav-item nav-sub-item ${currentView === 'youtube' ? 'active' : ''}`}
                     onClick={() => handleNavAction(() => {
@@ -4921,7 +4982,7 @@ function Sidebar({
             </span>
           </div>
           <div className="sidebar-key">
-            <button id="saveGeminiKeyBtn" className="btn btn-sm btn-primary sidebar-key-btn" title="Set Gemini API Key" style={{marginTop:8, width:'100%'}}>
+            <button id="saveGeminiKeyBtn" className="btn btn-sm btn-primary sidebar-key-btn" title="Set Gemini API Key" style={{ marginTop: 8, width: '100%' }}>
               <i className="bi bi-key-fill sidebar-key-icon me-1" aria-hidden="true"></i>
               <span className="sidebar-key-text">Set Gemini API Key</span>
             </button>
@@ -5155,9 +5216,9 @@ function DashboardGrid() {
       </div>
 
       {/* 5. BACKEND */}
-      <div 
-        className="stat-card violet is-clickable" 
-        title="Click to filter by Backend (Other Task)" 
+      <div
+        className="stat-card violet is-clickable"
+        title="Click to filter by Backend (Other Task)"
         onClick={() => window.filterByStatus && window.filterByStatus('OTHER TASK')}
       >
         <div className="stat-label">
@@ -5170,9 +5231,9 @@ function DashboardGrid() {
       </div>
 
       {/* 6. PENDING */}
-      <div 
-        className="stat-card warning is-clickable pending-card-wrap" 
-        title="Click to filter by Pending · Hover to view pending ticket numbers" 
+      <div
+        className="stat-card warning is-clickable pending-card-wrap"
+        title="Click to filter by Pending · Hover to view pending ticket numbers"
         onClick={() => window.filterByStatus && window.filterByStatus('PENDING')}
         onMouseEnter={handlePendingMouseEnter}
         onMouseLeave={handlePendingMouseLeave}
@@ -5187,8 +5248,8 @@ function DashboardGrid() {
 
         {/* Hover Popover showing all pending tickets */}
         {isPendingHovered && (
-          <div 
-            className="pending-popover" 
+          <div
+            className="pending-popover"
             onClick={(e) => e.stopPropagation()}
             onMouseEnter={handlePendingMouseEnter}
             onMouseLeave={handlePendingMouseLeave}
@@ -5210,8 +5271,8 @@ function DashboardGrid() {
             ) : (
               <div className="pending-popover-list">
                 {pendingList.map((ticket, idx) => (
-                  <div 
-                    key={ticket.id || idx} 
+                  <div
+                    key={ticket.id || idx}
                     className="pending-popover-item"
                     onClick={(e) => {
                       e.stopPropagation();
@@ -5290,9 +5351,9 @@ function DashboardGrid() {
 function Tabs({ currentView = 'dashboard', onSelectView }) {
   return (
     <div className="top-tabs shell-tabs">
-      <button 
-        id="tabBtn-creditcard" 
-        className={`tab-btn ${currentView === 'dashboard' ? 'active' : ''}`} 
+      <button
+        id="tabBtn-creditcard"
+        className={`tab-btn ${currentView === 'dashboard' ? 'active' : ''}`}
         onClick={() => {
           onSelectView && onSelectView('dashboard');
           if (window.createNewTicket) {
@@ -5427,7 +5488,7 @@ function LeftPanel() {
                   }}
                 />
                 <input type="hidden" id="creditcard-status" />
-                
+
                 {/* OPTION TEMPLATES FOR 'OTHER TASK' */}
                 <div id="creditcard-other-task-container" style={{ display: 'none', marginTop: '5px' }}>
                   <select id="creditcard-other-task-select" className="combobox-input no-uppercase">
@@ -5472,7 +5533,7 @@ function LeftPanel() {
                 >
                   <i className="bi bi-x-lg" aria-hidden="true"></i>
                 </button>
-                    
+
                 <div id="creditcard-status-suggestions" className="combobox-suggestions"></div>
               </div>
             </td>
@@ -5563,7 +5624,7 @@ function HistoryPanel() {
             <p className="panel-kicker">Activity feed</p>
             <h3>Credit Card History</h3>
           </div>
-          
+
           <div className="history-panel-actions">
             <label htmlFor="workload-date-picker" className="sr-only">Workload date</label>
             <input
@@ -6080,7 +6141,7 @@ function ReminderModal({
 
   // On modal open, immediately fetch all saved acknowledgments from cloud DB
   useEffect(() => {
-    fetchAcknowledgmentsFromDb().catch(() => {});
+    fetchAcknowledgmentsFromDb().catch(() => { });
   }, []);
 
   const filteredReminders = useMemo(() => {
@@ -6158,9 +6219,9 @@ function ReminderModal({
   // Active sync for reminder acknowledgments while viewing details in modal
   useEffect(() => {
     if (viewingReminder) {
-      fetchAcknowledgmentsFromDb().catch(() => {});
+      fetchAcknowledgmentsFromDb().catch(() => { });
       const activePoll = setInterval(() => {
-        fetchAcknowledgmentsFromDb().catch(() => {});
+        fetchAcknowledgmentsFromDb().catch(() => { });
       }, 3000);
       return () => clearInterval(activePoll);
     }
@@ -7014,13 +7075,13 @@ export default function App() {
         prev.map((rem) =>
           rem.id === editId
             ? {
-                ...rem,
-                subject: data.subject,
-                description: data.description,
-                isImportant: Boolean(data.isImportant),
-                createdBy: data.createdBy !== undefined ? data.createdBy : rem.createdBy,
-                updatedAt: now,
-              }
+              ...rem,
+              subject: data.subject,
+              description: data.description,
+              isImportant: Boolean(data.isImportant),
+              createdBy: data.createdBy !== undefined ? data.createdBy : rem.createdBy,
+              updatedAt: now,
+            }
             : rem
         )
       );
@@ -7036,7 +7097,7 @@ export default function App() {
         try {
           localStorage.setItem('last_seen_reminder_id', res.reminder.id);
           localStorage.setItem(`dismissed_reminder_pop_${res.reminder.id}`, 'true');
-        } catch {}
+        } catch { }
         setReminders((prev) => [res.reminder, ...prev.filter((r) => r.id !== res.reminder.id)]);
       }
     }
@@ -7064,7 +7125,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
+      const currentVersion = latestAnnouncement?.version || 'v2.29.2';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7080,7 +7141,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
+      const currentVersion = latestAnnouncement?.version || 'v2.29.2';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);
@@ -7118,8 +7179,8 @@ export default function App() {
     }
 
     initCreditcardApp();
-    return () => { 
-      delete window.openTeamPhoto; 
+    return () => {
+      delete window.openTeamPhoto;
       delete window.switchToFormTab;
       delete window.switchToDashboardView;
     };
@@ -7300,11 +7361,11 @@ export default function App() {
       </style>
 
       <div className={`page-shell layout ${isSidebarCollapsed ? 'sidebar-collapsed' : ''}`}>
-        <Sidebar 
+        <Sidebar
           isCollapsed={isSidebarCollapsed}
           onToggleCollapse={toggleSidebarCollapse}
-          onOpenTemplates={() => setShowTemplates(true)} 
-          onOpenBreakSchedule={() => setShowBreakSchedule(true)} 
+          onOpenTemplates={() => setShowTemplates(true)}
+          onOpenBreakSchedule={() => setShowBreakSchedule(true)}
           currentView={currentView}
           onSelectView={setCurrentView}
           isYouTubePlaying={isYtPlaying}
@@ -7397,7 +7458,7 @@ export default function App() {
 
           {/* ▶️ INDEPENDENT YOUTUBE PAGE & PERSISTENT MEDIA PLAYER */}
           <div className={`youtube-view-wrapper ${currentView === 'youtube' ? 'view-active' : 'view-background'}`}>
-            <YouTubePage 
+            <YouTubePage
               onBackToDashboard={() => setCurrentView('dashboard')}
               currentView={currentView}
               onSelectView={setCurrentView}
@@ -7446,7 +7507,7 @@ export default function App() {
           onToggleSlideshow={handleToggleSlideshow}
           onRefreshReminders={() => {
             loadRemindersFromDb();
-            fetchAcknowledgmentsFromDb().catch(() => {});
+            fetchAcknowledgmentsFromDb().catch(() => { });
           }}
           isSyncing={isSyncingReminders}
           initialTab={reminderModalTab}

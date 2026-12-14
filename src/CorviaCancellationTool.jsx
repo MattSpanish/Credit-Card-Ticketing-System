@@ -151,6 +151,9 @@ export default function CorviaCancellationTool({
           >
             <i className="bi bi-gear-fill me-1"></i>
             <span className="settings-btn-label">Folder Settings</span>
+            {savedFolderName && (
+              <span className="settings-folder-chip">{savedFolderName}</span>
+            )}
           </button>
         </div>
       </div>

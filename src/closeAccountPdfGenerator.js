@@ -420,12 +420,21 @@ export async function savePdfDocument(doc, fileName, dirHandle = null) {
 
   if (dirHandle && typeof dirHandle.getFileHandle === 'function') {
     try {
-      const blob = doc.output('blob');
-      const fileHandle = await dirHandle.getFileHandle(safeFileName, { create: true });
-      const writable = await fileHandle.createWritable();
-      await writable.write(blob);
-      await writable.close();
-      return { success: true, method: 'direct-folder', fileName: safeFileName };
+      let permission = 'granted';
+      if (typeof dirHandle.queryPermission === 'function') {
+        permission = await dirHandle.queryPermission({ mode: 'readwrite' });
+        if (permission !== 'granted' && typeof dirHandle.requestPermission === 'function') {
+          permission = await dirHandle.requestPermission({ mode: 'readwrite' });
+        }
+      }
+      if (permission === 'granted') {
+        const blob = doc.output('blob');
+        const fileHandle = await dirHandle.getFileHandle(safeFileName, { create: true });
+        const writable = await fileHandle.createWritable();
+        await writable.write(blob);
+        await writable.close();
+        return { success: true, method: 'direct-folder', fileName: safeFileName };
+      }
     } catch (err) {
       console.warn('Could not write directly to directory handle, falling back to download:', err);
     }

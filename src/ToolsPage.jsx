@@ -5,6 +5,14 @@ import {
   getDefaultCheckboxState
 } from './closeAccountPdfGenerator';
 import CorviaCancellationTool from './CorviaCancellationTool';
+import PatelProcessingTool from './PatelProcessingTool';
+import {
+  PDF_TOOL_CONFIGS,
+  getInitialSavedFolderNames,
+  persistToolFolderName,
+  loadAllToolDirectoryHandles,
+  persistToolDirectoryHandle
+} from './toolFolderStorage';
 
 export default function ToolsPage({ onBackToDashboard }) {
   // Currently active tool inside the Tools Hub
@@ -19,14 +27,25 @@ export default function ToolsPage({ onBackToDashboard }) {
   // Editable Checkbox States mapped by item id
   const [checkedItems, setCheckedItems] = useState(() => getDefaultCheckboxState('NASHVILLE'));
 
-  // Folder path / File System Access state
-  const [savedFolderName, setSavedFolderName] = useState(() => {
-    return localStorage.getItem('close_account_save_folder_name') || '';
-  });
-  const [directoryHandle, setDirectoryHandle] = useState(null);
-  const [showFolderSettings, setShowFolderSettings] = useState(false);
+  // Independent per-tool save directory settings
+  const [savedFolderNames, setSavedFolderNames] = useState(() => getInitialSavedFolderNames());
+  const [directoryHandles, setDirectoryHandles] = useState({});
+  const [folderSettingsToolId, setFolderSettingsToolId] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [statusMessage, setStatusMessage] = useState(null);
+
+  // Restore persisted directory handles per tool on mount
+  useEffect(() => {
+    let active = true;
+    loadAllToolDirectoryHandles().then((loaded) => {
+      if (active && loaded && Object.keys(loaded).length > 0) {
+        setDirectoryHandles((prev) => ({ ...loaded, ...prev }));
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   // PDF Preview State
   const [pdfPreviewUrl, setPdfPreviewUrl] = useState(null);
@@ -85,19 +104,23 @@ export default function ToolsPage({ onBackToDashboard }) {
     };
   }, [pdfPreviewUrl]);
 
-  // Configure save folder via File System Access API
-  const handleChooseFolder = async () => {
+  // Configure save folder for a specific tool without affecting any other tool
+  const handleChooseFolder = async (toolId = folderSettingsToolId) => {
+    const cfg = PDF_TOOL_CONFIGS[toolId];
+    if (!cfg) return;
+
     if (typeof window.showDirectoryPicker === 'function') {
       try {
         const handle = await window.showDirectoryPicker({
           mode: 'readwrite',
           startIn: 'documents'
         });
-        setDirectoryHandle(handle);
         const name = handle.name || 'Selected Folder';
-        setSavedFolderName(name);
-        localStorage.setItem('close_account_save_folder_name', name);
-        showToast(`Save folder set to "${name}"`, 'success');
+        setDirectoryHandles((prev) => ({ ...prev, [toolId]: handle }));
+        setSavedFolderNames((prev) => ({ ...prev, [toolId]: name }));
+        persistToolFolderName(toolId, name);
+        await persistToolDirectoryHandle(toolId, handle);
+        showToast(`${cfg.label} save folder set to "${name}"`, 'success');
       } catch (err) {
         if (err.name === 'SecurityError') {
           showToast(
@@ -110,24 +133,33 @@ export default function ToolsPage({ onBackToDashboard }) {
         }
       }
     } else {
+      const currentName = savedFolderNames[toolId] || '';
       const promptName = window.prompt(
-        'Enter preferred folder name/label for your records:',
-        savedFolderName || 'Downloads'
+        `Enter preferred folder name/label for ${cfg.label}:`,
+        currentName || 'Downloads'
       );
       if (promptName !== null) {
         const cleaned = promptName.trim() || 'Downloads';
-        setSavedFolderName(cleaned);
-        localStorage.setItem('close_account_save_folder_name', cleaned);
-        showToast(`Save folder label set to "${cleaned}"`, 'info');
+        setSavedFolderNames((prev) => ({ ...prev, [toolId]: cleaned }));
+        persistToolFolderName(toolId, cleaned);
+        showToast(`${cfg.label} save folder label set to "${cleaned}"`, 'info');
       }
     }
   };
 
-  const handleResetFolder = () => {
-    setDirectoryHandle(null);
-    setSavedFolderName('');
-    localStorage.removeItem('close_account_save_folder_name');
-    showToast('Reset to default browser downloads', 'info');
+  const handleResetFolder = async (toolId = folderSettingsToolId) => {
+    const cfg = PDF_TOOL_CONFIGS[toolId];
+    if (!cfg) return;
+
+    setDirectoryHandles((prev) => {
+      const next = { ...prev };
+      delete next[toolId];
+      return next;
+    });
+    setSavedFolderNames((prev) => ({ ...prev, [toolId]: '' }));
+    persistToolFolderName(toolId, '');
+    await persistToolDirectoryHandle(toolId, null);
+    showToast(`${cfg.label} reset to default browser downloads`, 'info');
   };
 
   const showToast = (text, type = 'success') => {
@@ -146,6 +178,9 @@ export default function ToolsPage({ onBackToDashboard }) {
       return;
     }
 
+    const closeAccountDirHandle = directoryHandles['close-account-pdf'] || null;
+    const closeAccountFolderName = savedFolderNames['close-account-pdf'] || '';
+
     setIsGenerating(true);
     try {
       const result = await saveOrDownloadCloseAccountPdf({
@@ -153,11 +188,11 @@ export default function ToolsPage({ onBackToDashboard }) {
         reason: reason.trim(),
         checkedItems,
         fileName: fileName || `Close_Account_${processor}.pdf`,
-        dirHandle: directoryHandle
+        dirHandle: closeAccountDirHandle
       });
 
       if (result.method === 'direct-folder') {
-        showToast(`PDF saved directly to "${savedFolderName}" as "${result.fileName}"!`, 'success');
+        showToast(`PDF saved directly to "${closeAccountFolderName}" as "${result.fileName}"!`, 'success');
       } else {
         showToast(`PDF saved to your Downloads folder as "${result.fileName}"!`, 'success');
       }
@@ -255,14 +290,46 @@ export default function ToolsPage({ onBackToDashboard }) {
             </div>
           </div>
         </div>
+
+        <div
+          className={`tool-nav-card ${activeTool === 'patel-processing-pdf' ? 'active' : ''}`}
+          onClick={() => setActiveTool('patel-processing-pdf')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setActiveTool('patel-processing-pdf');
+            }
+          }}
+        >
+          <div className="tool-card-icon-wrap" style={{ background: 'rgba(168, 85, 247, 0.15)', color: '#a855f7' }}>
+            <i className="bi bi-file-earmark-text-fill"></i>
+          </div>
+          <div className="tool-card-info">
+            <div className="tool-card-title-row">
+              <h4>Patel Processing PDF</h4>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Active Tool View: Patel Processing PDF Generator */}
+      {activeTool === 'patel-processing-pdf' && (
+        <PatelProcessingTool
+          directoryHandle={directoryHandles['patel-processing-pdf'] || null}
+          savedFolderName={savedFolderNames['patel-processing-pdf'] || ''}
+          onOpenFolderSettings={() => setFolderSettingsToolId('patel-processing-pdf')}
+          showToast={showToast}
+        />
+      )}
 
       {/* Active Tool View: Corvia Cancellation PDF Generator */}
       {activeTool === 'corvia-cancellation-pdf' && (
         <CorviaCancellationTool
-          directoryHandle={directoryHandle}
-          savedFolderName={savedFolderName}
-          onOpenFolderSettings={() => setShowFolderSettings(true)}
+          directoryHandle={directoryHandles['corvia-cancellation-pdf'] || null}
+          savedFolderName={savedFolderNames['corvia-cancellation-pdf'] || ''}
+          onOpenFolderSettings={() => setFolderSettingsToolId('corvia-cancellation-pdf')}
           showToast={showToast}
         />
       )}
@@ -276,11 +343,20 @@ export default function ToolsPage({ onBackToDashboard }) {
               <button
                 type="button"
                 className="btn-tools-settings"
-                onClick={() => setShowFolderSettings(true)}
-                title={savedFolderName ? `Saving to: ${savedFolderName}` : "Configure Save Folder"}
+                onClick={() => setFolderSettingsToolId('close-account-pdf')}
+                title={
+                  savedFolderNames['close-account-pdf']
+                    ? `Saving to: ${savedFolderNames['close-account-pdf']}`
+                    : 'Configure Save Folder'
+                }
               >
                 <i className="bi bi-gear-fill me-1"></i>
                 <span className="settings-btn-label">Folder Settings</span>
+                {savedFolderNames['close-account-pdf'] && (
+                  <span className="settings-folder-chip">
+                    {savedFolderNames['close-account-pdf']}
+                  </span>
+                )}
               </button>
             </div>
           </div>
@@ -686,101 +762,112 @@ export default function ToolsPage({ onBackToDashboard }) {
         </div>
       )}
 
-      {/* Save Folder Settings Modal */}
-      {showFolderSettings && (
-        <div className="folder-settings-modal-overlay" onClick={() => setShowFolderSettings(false)}>
-          <div className="folder-settings-modal-card" onClick={(e) => e.stopPropagation()}>
-            <div className="folder-settings-modal-header">
-              <div className="d-flex align-items-center gap-2">
-                <i className="bi bi-gear-fill" style={{ color: 'var(--accent, #00d2b4)', fontSize: '1.2rem' }}></i>
-                <h4 className="m-0" style={{ fontSize: '1.1rem', fontWeight: '700' }}>Save Folder Settings</h4>
-              </div>
-              <button
-                type="button"
-                className="btn-close-modal"
-                onClick={() => setShowFolderSettings(false)}
-                title="Close"
-              >
-                <i className="bi bi-x-lg"></i>
-              </button>
-            </div>
-            <div className="folder-settings-modal-body">
-              <p className="folder-settings-info">
-                By default, PDFs automatically save to your computer's <strong>Downloads</strong> folder. You can optionally select a custom folder below.
-              </p>
-              <div
-                className="folder-system-warning-banner"
-                style={{
-                  background: 'rgba(239, 68, 68, 0.08)',
-                  border: '1px solid rgba(239, 68, 68, 0.25)',
-                  borderRadius: '8px',
-                  padding: '10px 14px',
-                  marginBottom: '16px',
-                  fontSize: '0.82rem',
-                  color: 'var(--text-secondary, #cbd5e1)',
-                  display: 'flex',
-                  alignItems: 'flex-start',
-                  gap: '10px'
-                }}
-              >
-                <i className="bi bi-shield-exclamation" style={{ color: '#f87171', fontSize: '1.15rem', flexShrink: 0, marginTop: '2px' }}></i>
-                <div>
-                  <strong style={{ color: '#fca5a5', display: 'block', marginBottom: '3px' }}>Avoid System Folders & Drive Roots</strong>
-                  Chromium browsers (Chrome / Edge) enforce a security sandbox that blocks access to drive roots (like <code>C:\</code>) or folders containing system files.
-                  Please select or create a dedicated subfolder (such as inside <strong>Documents</strong>, <strong>Desktop</strong>, or <code>C:\CloseAccounts</code>) to allow direct writing without browser warnings.
-                </div>
-              </div>
-              <div className="folder-config-card">
-                <div className="folder-icon-wrap">
-                  <i className="bi bi-folder2-open"></i>
-                </div>
-                <div className="folder-details">
-                  <div className="folder-name-label">
-                    {savedFolderName ? (
-                      <>
-                        <strong style={{ color: 'var(--text-primary, #ffffff)' }}>Custom Folder: {savedFolderName}</strong>
-                        {directoryHandle && <span className="folder-status-badge">Direct Write Active</span>}
-                      </>
-                    ) : (
-                      <strong style={{ color: 'var(--text-primary, #ffffff)' }}>Default Downloads Folder</strong>
-                    )}
-                  </div>
-                  <div className="folder-sub">
-                    {savedFolderName
-                      ? `PDFs will be saved directly into "${savedFolderName}".`
-                      : "Default: PDFs save automatically to your computer's Downloads folder."}
+      {/* Independent Save Folder Settings Modal per Tool */}
+      {folderSettingsToolId && PDF_TOOL_CONFIGS[folderSettingsToolId] && (() => {
+        const activeCfg = PDF_TOOL_CONFIGS[folderSettingsToolId];
+        const currentFolderName = savedFolderNames[folderSettingsToolId] || '';
+        const currentDirHandle = directoryHandles[folderSettingsToolId] || null;
+
+        return (
+          <div className="folder-settings-modal-overlay" onClick={() => setFolderSettingsToolId(null)}>
+            <div className="folder-settings-modal-card" onClick={(e) => e.stopPropagation()}>
+              <div className="folder-settings-modal-header">
+                <div className="d-flex align-items-center gap-2">
+                  <i className="bi bi-gear-fill" style={{ color: 'var(--accent, #00d2b4)', fontSize: '1.2rem' }}></i>
+                  <div>
+                    <h4 className="m-0" style={{ fontSize: '1.05rem', fontWeight: '700' }}>Save Folder Settings</h4>
+                    <div style={{ fontSize: '0.76rem', color: 'var(--accent, #00d2b4)', fontWeight: '600' }}>
+                      {activeCfg.label}
+                    </div>
                   </div>
                 </div>
-              </div>
-            </div>
-            <div className="folder-settings-modal-footer">
-              {savedFolderName && (
                 <button
                   type="button"
-                  className="btn-folder-modal-reset me-auto"
-                  onClick={handleResetFolder}
+                  className="btn-close-modal"
+                  onClick={() => setFolderSettingsToolId(null)}
+                  title="Close"
                 >
-                  <i className="bi bi-arrow-counterclockwise me-1"></i> Reset to Default
+                  <i className="bi bi-x-lg"></i>
                 </button>
-              )}
-              <button
-                type="button"
-                className="btn-folder-modal-choose"
-                onClick={handleChooseFolder}
-              >
-                <i className="bi bi-folder2-open me-1"></i> {savedFolderName ? 'Change Folder' : 'Select Folder'}
-              </button>
-              <button
-                type="button"
-                className="btn-folder-modal-done"
-                onClick={() => setShowFolderSettings(false)}
-              >
-                Done
-              </button>
+              </div>
+              <div className="folder-settings-modal-body">
+                <p className="folder-settings-info">
+                  Configure the save location specifically for <strong>{activeCfg.label}</strong>. Other PDF generators keep their own independent folders.
+                </p>
+                <div
+                  className="folder-system-warning-banner"
+                  style={{
+                    background: 'rgba(239, 68, 68, 0.08)',
+                    border: '1px solid rgba(239, 68, 68, 0.25)',
+                    borderRadius: '8px',
+                    padding: '10px 14px',
+                    marginBottom: '16px',
+                    fontSize: '0.82rem',
+                    color: 'var(--text-secondary, #cbd5e1)',
+                    display: 'flex',
+                    alignItems: 'flex-start',
+                    gap: '10px'
+                  }}
+                >
+                  <i className="bi bi-shield-exclamation" style={{ color: '#f87171', fontSize: '1.15rem', flexShrink: 0, marginTop: '2px' }}></i>
+                  <div>
+                    <strong style={{ color: '#fca5a5', display: 'block', marginBottom: '3px' }}>Avoid System Folders & Drive Roots</strong>
+                    Chromium browsers (Chrome / Edge) enforce a security sandbox that blocks access to drive roots (like <code>C:\</code>) or folders containing system files.
+                    Please select or create a dedicated subfolder (such as inside <strong>Documents</strong>, <strong>Desktop</strong>, or <code>C:\CloseAccounts</code>) to allow direct writing without browser warnings.
+                  </div>
+                </div>
+                <div className="folder-config-card">
+                  <div className="folder-icon-wrap">
+                    <i className="bi bi-folder2-open"></i>
+                  </div>
+                  <div className="folder-details">
+                    <div className="folder-name-label">
+                      {currentFolderName ? (
+                        <>
+                          <strong style={{ color: 'var(--text-primary, #ffffff)' }}>Custom Folder: {currentFolderName}</strong>
+                          {currentDirHandle && <span className="folder-status-badge">Direct Write Active</span>}
+                        </>
+                      ) : (
+                        <strong style={{ color: 'var(--text-primary, #ffffff)' }}>Default Downloads Folder</strong>
+                      )}
+                    </div>
+                    <div className="folder-sub">
+                      {currentFolderName
+                        ? `${activeCfg.label} PDFs will be saved directly into "${currentFolderName}".`
+                        : "Default: PDFs save automatically to your computer's Downloads folder."}
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div className="folder-settings-modal-footer">
+                {currentFolderName && (
+                  <button
+                    type="button"
+                    className="btn-folder-modal-reset me-auto"
+                    onClick={() => handleResetFolder(folderSettingsToolId)}
+                  >
+                    <i className="bi bi-arrow-counterclockwise me-1"></i> Reset to Default
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="btn-folder-modal-choose"
+                  onClick={() => handleChooseFolder(folderSettingsToolId)}
+                >
+                  <i className="bi bi-folder2-open me-1"></i> {currentFolderName ? 'Change Folder' : 'Select Folder'}
+                </button>
+                <button
+                  type="button"
+                  className="btn-folder-modal-done"
+                  onClick={() => setFolderSettingsToolId(null)}
+                >
+                  Done
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

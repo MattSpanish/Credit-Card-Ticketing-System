@@ -10379,6 +10379,292 @@ body:not(.dark-mode) .corvia-input-locked {
   text-align: center;
 }
 
+/* ==========================================
+   PATEL PROCESSING PDF GENERATOR STYLES
+   ========================================== */
+.patel-generator-grid {
+  align-items: start;
+}
+
+.patel-form-scroll {
+  max-height: 735px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+@media (max-width: 1100px) {
+  .patel-form-scroll {
+    max-height: none;
+    overflow-y: visible;
+    padding-right: 0;
+  }
+}
+
+.patel-section-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.patel-section-card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.patel-input-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 3px;
+}
+
+.patel-field-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.patel-field-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .patel-field-grid-2,
+  .patel-field-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.patel-inline-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+}
+
+.patel-inline-checkbox input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* MID Autocomplete Suggestions Dropdown */
+.patel-mid-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.patel-mid-status.matched {
+  color: #10b981;
+}
+
+.patel-mid-suggestions {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  margin-top: 4px;
+  max-height: 240px;
+  overflow-y: auto;
+  background: var(--bg-card, #1e293b);
+  border: 1px solid var(--accent, #00d2b4);
+  border-radius: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.patel-mid-suggestion-item {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px;
+  cursor: pointer;
+  color: var(--text-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.patel-mid-suggestion-item:last-child {
+  border-bottom: none;
+}
+
+.patel-mid-suggestion-item:hover {
+  background: var(--accent-soft);
+}
+
+.patel-mid-sug-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+}
+
+.patel-mid-sug-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  color: var(--accent);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.patel-mid-sug-sub {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Live Paper Sheet Preview Matching Exact 612 x 792 Patel Processing Template */
+.patel-sheet-paper {
+  position: relative;
+  background: #ffffff;
+  color: #000000;
+  width: 100%;
+  max-width: 530px;
+  aspect-ratio: 612 / 792;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  font-family: 'Helvetica', 'Arial', sans-serif;
+  container-type: inline-size;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.patel-tpl-logo {
+  position: absolute;
+  left: 38.54%;
+  top: 4.55%;
+  width: 22.92%;
+  height: 4.00%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.patel-tpl-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 9.8%;
+  text-align: center;
+  font-size: 1.96cqw;
+  font-weight: 700;
+  color: #2a6b8c;
+  text-decoration: underline;
+  letter-spacing: 0.01em;
+}
+
+.patel-tpl-lbl {
+  position: absolute;
+  font-size: 1.26cqw;
+  font-weight: 700;
+  color: #000000;
+  white-space: nowrap;
+  line-height: 1.1;
+  pointer-events: none;
+}
+
+.patel-tpl-section-title {
+  position: absolute;
+  font-size: 1.62cqw;
+  font-weight: 700;
+  color: #2a6b8c;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.patel-tpl-box {
+  position: absolute;
+  background: #e6e6e6;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+  padding: 0 0.55cqw;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.patel-tpl-box span {
+  font-size: 1.24cqw;
+  font-weight: 700;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1;
+}
+
+.patel-tpl-hdr-bar {
+  position: absolute;
+  background: #595959;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+  padding: 0 0.85cqw;
+  display: flex;
+  align-items: center;
+}
+
+.patel-tpl-hdr-bar span {
+  color: #ffffff;
+  font-size: 1.44cqw;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.patel-tpl-col-box {
+  position: absolute;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.patel-tpl-cb {
+  position: absolute;
+  background: #ffffff;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65cqw;
+  font-weight: 700;
+  line-height: 1;
+  color: #000000;
+  cursor: pointer;
+}
+
+.patel-tpl-cb:hover {
+  background: #f0f9ff;
+  border-color: #2563eb;
+}
+
 /* ============================================================
    SCHEDULE PLOTTING PAGE — Roster Matrix & Shift Breakdown
    ============================================================ */
