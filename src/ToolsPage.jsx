@@ -264,7 +264,7 @@ export default function ToolsPage({ onBackToDashboard }) {
           </div>
           <div className="tool-card-info">
             <div className="tool-card-title-row">
-              <h4>Close Account PDF Generator</h4>
+              <h4>Close Account PDF</h4>
             </div>
           </div>
         </div>
@@ -308,7 +308,7 @@ export default function ToolsPage({ onBackToDashboard }) {
           </div>
           <div className="tool-card-info">
             <div className="tool-card-title-row">
-              <h4>Patel Processing PDF</h4>
+              <h4>TID Creation PDF</h4>
             </div>
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function ToolsPage({ onBackToDashboard }) {
         <div className="tool-detail-section">
           <div className="tool-detail-header">
             <div className="tool-detail-header-top">
-              <h2 className="tool-detail-heading">Close Account PDF Generator</h2>
+              <h2 className="tool-detail-heading">Close Account PDF</h2>
               <button
                 type="button"
                 className="btn-tools-settings"

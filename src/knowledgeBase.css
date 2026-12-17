@@ -1037,9 +1037,12 @@ body:not(.dark-mode) .kb-card-item:hover {
   border-radius: 12px;
   padding: 24px 28px;
   margin-bottom: 16px;
-  min-height: 480px;
+  min-height: 440px;
   overflow-y: auto;
   flex: 1;
+}
+.kb-detail-body.kb-detail-body-rich {
+  padding: 0;
 }
 .kb-body-heading {
   margin: 0 0 16px;
@@ -1694,6 +1697,8 @@ body:not(.dark-mode) .btn-kb-action-secondary {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
+  position: relative;
+  z-index: 30;
 }
 
 .kb-quill-wrapper .ql-toolbar.ql-snow .ql-formats {
@@ -1726,12 +1731,10 @@ body:not(.dark-mode) .btn-kb-action-secondary {
   padding: 12px 14px;
   font-family: inherit;
   line-height: 1.6;
-  color: #f8fafc !important;
-  -webkit-text-fill-color: #f8fafc !important;
+  color: #f8fafc;
 }
 
 .kb-quill-wrapper .ql-editor p,
-.kb-quill-wrapper .ql-editor span,
 .kb-quill-wrapper .ql-editor li {
   color: #f8fafc;
 }
@@ -1757,6 +1760,54 @@ body:not(.dark-mode) .btn-kb-action-secondary {
   background-color: #1e293b;
   border: 1px solid #334155;
   color: #f1f5f9;
+  z-index: 250 !important;
+}
+.kb-quill-wrapper .ql-snow .ql-picker.ql-expanded .ql-picker-options {
+  z-index: 250 !important;
+}
+.kb-quill-wrapper .ql-snow .ql-color-picker .ql-picker-options {
+  box-sizing: content-box !important;
+  width: 154px !important;
+  padding: 6px !important;
+}
+.kb-quill-wrapper .ql-snow .ql-color-picker .ql-picker-item:not([data-value]) {
+  clear: both;
+  float: none !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: calc(100% - 4px) !important;
+  height: 24px !important;
+  margin: 6px 2px 2px !important;
+  padding: 0 6px !important;
+  border-radius: 5px;
+  background-color: rgba(239, 68, 68, 0.14) !important;
+  border: 1px solid rgba(239, 68, 68, 0.38) !important;
+  color: #fca5a5 !important;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.kb-quill-wrapper .ql-snow .ql-color-picker .ql-picker-item:not([data-value]):hover {
+  background-color: rgba(239, 68, 68, 0.28) !important;
+  border-color: #f87171 !important;
+  color: #ffffff !important;
+}
+.kb-quill-wrapper .ql-snow .ql-color-picker.ql-color .ql-picker-item:not([data-value])::after {
+  content: '✕ Remove Text Color';
+}
+.kb-quill-wrapper .ql-snow .ql-color-picker.ql-background .ql-picker-item:not([data-value])::after {
+  content: '✕ Remove Background';
+}
+.kb-quill-wrapper .ql-snow.ql-toolbar button.ql-cleanColors {
+  color: #cbd5e1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+.kb-quill-wrapper .ql-snow.ql-toolbar button.ql-cleanColors:hover {
+  color: #c084fc !important;
 }
 .kb-quill-wrapper .ql-snow .ql-picker-item:hover,
 .kb-quill-wrapper .ql-snow .ql-picker-item.ql-selected {
@@ -1922,21 +1973,25 @@ body:not(.dark-mode) .btn-kb-action-secondary {
   color: #7dd3fc !important;
 }
 
-/* Knowledge Base Rich Steps View in Modal */
+/* Knowledge Base Rich Steps View in Modal — matches .kb-quill-wrapper .ql-editor 1:1 */
 .kb-steps-rich-content {
+  font-family: inherit;
   line-height: 1.65;
-  color: var(--text-primary, #e2e8f0);
-  font-size: 0.92rem;
+  color: #f8fafc;
+  font-size: 0.95rem;
   position: relative;
-  min-height: 480px;
+  min-height: 440px;
   overflow: visible !important;
 }
 
 .kb-steps-rich-content.ql-editor {
   height: auto !important;
-  min-height: 480px !important;
+  min-height: 440px !important;
   overflow: visible !important;
-  padding: 10px 0 !important;
+  padding: 16px 18px !important;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #f8fafc;
 }
 
 .kb-steps-rich-content ol,
@@ -1957,41 +2012,40 @@ body:not(.dark-mode) .btn-kb-action-secondary {
   content: none !important;
 }
 
+/* Match Quill editor default paragraph/list/heading margins (0px) so spacing & line breaks match preview */
 .kb-steps-rich-content p {
-  margin: 0 0 10px 0;
-}
-
-.kb-steps-rich-content p:last-child {
-  margin-bottom: 0;
+  margin: 0;
+  padding: 0;
 }
 
 .kb-steps-rich-content h1,
 .kb-steps-rich-content h2,
 .kb-steps-rich-content h3 {
-  margin: 16px 0 8px 0;
+  margin: 0;
+  padding: 0;
   color: #ffffff;
   font-weight: 700;
 }
 
 .kb-steps-rich-content ul {
   list-style-type: disc !important;
-  margin: 6px 0 14px 24px;
-  padding: 0;
+  margin: 0;
+  padding: 0 0 0 1.5em;
 }
 
 .kb-steps-rich-content ul li {
   list-style-type: disc !important;
-  margin-bottom: 6px;
+  margin: 0;
 }
 
 .kb-steps-rich-content ol {
   list-style-type: decimal;
-  margin: 6px 0 14px 24px;
-  padding: 0;
+  margin: 0;
+  padding: 0 0 0 1.5em;
 }
 
 .kb-steps-rich-content ol li {
-  margin-bottom: 6px;
+  margin: 0;
 }
 
 .kb-steps-rich-content ol li[data-list="bullet"],
@@ -2088,14 +2142,22 @@ body:not(.dark-mode) .kb-quill-wrapper .ql-container.ql-snow {
 }
 
 body:not(.dark-mode) .kb-quill-wrapper .ql-editor {
-  color: #0f172a !important;
-  -webkit-text-fill-color: #0f172a !important;
+  color: #0f172a;
 }
 
 body:not(.dark-mode) .kb-quill-wrapper .ql-editor p,
-body:not(.dark-mode) .kb-quill-wrapper .ql-editor span,
 body:not(.dark-mode) .kb-quill-wrapper .ql-editor li {
   color: #0f172a;
+}
+
+body:not(.dark-mode) .kb-quill-wrapper .ql-snow.ql-toolbar button.ql-cleanColors {
+  color: #475569;
+}
+
+body:not(.dark-mode) .kb-quill-wrapper .ql-snow .ql-color-picker .ql-picker-item:not([data-value]) {
+  background-color: #fef2f2 !important;
+  border-color: #fca5a5 !important;
+  color: #b91c1c !important;
 }
 
 body:not(.dark-mode) .kb-quill-wrapper .ql-snow .ql-stroke {
@@ -2113,8 +2175,9 @@ body:not(.dark-mode) .kb-quill-wrapper .ql-snow .ql-picker-options {
   color: #0f172a;
 }
 
-body:not(.dark-mode) .kb-steps-rich-content {
-  color: #1e293b;
+body:not(.dark-mode) .kb-steps-rich-content,
+body:not(.dark-mode) .kb-steps-rich-content.ql-editor {
+  color: #0f172a;
 }
 
 body:not(.dark-mode) .kb-steps-rich-content h1,
@@ -2343,7 +2406,7 @@ body:not(.dark-mode) .kb-tag-delete-warning-sub {
   max-width: 1100px !important;
   width: 95vw !important;
   max-height: 95vh !important;
-  padding: 24px 30px !important;
+  padding: 24px !important;
   border-radius: 14px !important;
   display: flex;
   flex-direction: column;

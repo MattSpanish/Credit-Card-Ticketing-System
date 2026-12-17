@@ -4157,6 +4157,11 @@ body:not(.dark-mode) .ql-snow .ql-tooltip input[type="text"]:focus {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
+    position: relative;
+    z-index: 30;
+}
+.reminder-quill-wrapper .ql-snow .ql-picker.ql-expanded .ql-picker-options {
+    z-index: 250 !important;
 }
 .reminder-quill-wrapper .ql-toolbar.ql-snow .ql-formats {
     margin-right: 12px;

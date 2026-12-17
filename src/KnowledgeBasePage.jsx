@@ -186,6 +186,15 @@ function KbRichEditor({
     const editorDiv = document.createElement('div');
     containerRef.current.appendChild(editorDiv);
 
+    const KB_COLOR_PALETTE = [
+      '#000000', '#e60000', '#ff9900', '#ffff00', '#008a00', '#0066cc', '#9933ff',
+      '#ffffff', '#facccc', '#ffebcc', '#ffffcc', '#cce8cc', '#cce0f5', '#ebd6ff',
+      '#bbbbbb', '#f06666', '#ffc266', '#ffff66', '#66b966', '#66a3e0', '#c285ff',
+      '#888888', '#a10000', '#b26b00', '#b2b200', '#006100', '#0047b2', '#6b24b2',
+      '#444444', '#5c0000', '#663d00', '#666600', '#003700', '#002966', '#3d1466',
+      false
+    ];
+
     const quill = new window.Quill(editorDiv, {
       theme: 'snow',
       placeholder,
@@ -193,7 +202,7 @@ function KbRichEditor({
         toolbar: [
           [{ header: [1, 2, 3, false] }],
           ['bold', 'italic', 'underline', 'strike'],
-          [{ color: [] }, { background: [] }],
+          [{ color: KB_COLOR_PALETTE }, { background: KB_COLOR_PALETTE }, 'cleanColors'],
           [{ list: 'ordered' }, { list: 'bullet' }],
           ['link', 'image']
         ]
@@ -300,9 +309,22 @@ function KbRichEditor({
       }
     };
 
-    // Toolbar image button picker
+    // Toolbar handlers (image upload + remove text & background color)
     const toolbar = quill.getModule('toolbar');
     if (toolbar) {
+      const clearColorsBtn = toolbar.container?.querySelector('button.ql-cleanColors');
+      if (clearColorsBtn) {
+        clearColorsBtn.innerHTML = '<i class="bi bi-eraser-fill" aria-hidden="true"></i>';
+        clearColorsBtn.setAttribute('title', 'Remove Text & Background Color');
+        clearColorsBtn.setAttribute('aria-label', 'Remove Text and Background Color');
+      }
+
+      toolbar.addHandler('cleanColors', () => {
+        quill.focus();
+        quill.format('color', false, window.Quill.sources.USER);
+        quill.format('background', false, window.Quill.sources.USER);
+      });
+
       toolbar.addHandler('image', () => {
         const input = document.createElement('input');
         input.setAttribute('type', 'file');
@@ -895,15 +917,15 @@ export default function KnowledgeBasePage({ onBackToDashboard, currentUserName }
 
   // Calculate dynamic minHeight for viewingItem so absolute images are never clipped
   const computedMinHeight = useMemo(() => {
-    if (!viewingItem?.description) return 480;
-    let maxBottom = 480;
-    const tops = [...viewingItem.description.matchAll(/top:s*(d+)px/gi)].map((m) => parseInt(m[1], 10));
-    const heights = [...viewingItem.description.matchAll(/height:s*(d+)px/gi)].map((m) => parseInt(m[1], 10));
+    if (!viewingItem?.description) return 440;
+    let maxBottom = 440;
+    const tops = [...viewingItem.description.matchAll(/top:\s*([\d.]+)px/gi)].map((m) => parseFloat(m[1]));
+    const heights = [...viewingItem.description.matchAll(/height:\s*([\d.]+)px/gi)].map((m) => parseFloat(m[1]));
     for (let i = 0; i < tops.length; i++) {
       const bottom = (tops[i] || 0) + (heights[i] || 320) + 80;
       if (bottom > maxBottom) maxBottom = bottom;
     }
-    return maxBottom;
+    return Math.ceil(maxBottom);
   }, [viewingItem]);
 
   // Keyboard navigation for viewing guide
@@ -1501,7 +1523,7 @@ export default function KnowledgeBasePage({ onBackToDashboard, currentUserName }
           <div
             className="break-modal-content kb-detail-modal"
             onClick={(e) => e.stopPropagation()}
-            style={{ width: 'min(96vw, 1100px)', maxWidth: 1100, padding: '24px 30px' }}
+            style={{ width: 'min(96vw, 1100px)', maxWidth: 1100, padding: 24 }}
           >
             {/* Guide Title Row with Delete Button & Navigation Controls on Upper Right */}
             <div className="kb-detail-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 16, marginBottom: 10 }}>
@@ -1619,8 +1641,8 @@ export default function KnowledgeBasePage({ onBackToDashboard, currentUserName }
               </span>
             </div>
 
-            {/* Full Steps Content - Clean Expansive Canvas */}
-            <div className="kb-detail-body">
+            {/* Full Steps Content - Clean Expansive Canvas Matching Editor Preview */}
+            <div className={`kb-detail-body${isHtmlContent(viewingItem.description) ? ' kb-detail-body-rich' : ''}`}>
               {isHtmlContent(viewingItem.description) ? (
                 <div
                   className="kb-steps-rich-content ql-snow ql-editor"

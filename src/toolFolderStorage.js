@@ -3,7 +3,7 @@
 export const PDF_TOOL_CONFIGS = {
   'close-account-pdf': {
     id: 'close-account-pdf',
-    label: 'Close Account PDF Generator',
+    label: 'Close Account PDF',
     storageKey: 'close_account_save_folder_name'
   },
   'corvia-cancellation-pdf': {
@@ -13,7 +13,7 @@ export const PDF_TOOL_CONFIGS = {
   },
   'patel-processing-pdf': {
     id: 'patel-processing-pdf',
-    label: 'Patel Processing PDF',
+    label: 'TID Creation PDF',
     storageKey: 'patel_processing_save_folder_name'
   }
 };

@@ -253,7 +253,7 @@ export default function PatelProcessingTool({
     <div className="tool-detail-section">
       <div className="tool-detail-header">
         <div className="tool-detail-header-top">
-          <h2 className="tool-detail-heading">Patel Processing PDF Generator</h2>
+          <h2 className="tool-detail-heading">TID Creation PDF</h2>
           <div className="d-flex align-items-center gap-2">
             <button
               type="button"

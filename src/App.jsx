@@ -113,10 +113,64 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-17-v2295",
+    version: "v2.29.5",
+    date: "December 17 2026",
+    isLatest: true,
+    badge: "IMPROVEMENT",
+    title: "Tools: Renamed PDF Tool Labels",
+    summary: "Updated the Tools tab labels from Close Account PDF Generator to Close Account PDF and from Patel Processing PDF to TID Creation PDF.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-tools",
+        title: "Cleaner Tool Names",
+        desc: "Renamed Close Account PDF Generator to Close Account PDF and Patel Processing PDF to TID Creation PDF across tool cards, headers, and folder settings.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-17-v2294",
+    version: "v2.29.4",
+    date: "December 17 2026",
+    isLatest: false,
+    badge: "BUG FIX",
+    title: "Knowledge Base: Text & Background Color Pickers Fixed",
+    summary: "Fixed the color dropdown stacking order so all rows of text and background colors can be selected freely, fixed text color rendering in the editor, and added options to remove text and background colors.",
+    items: [
+      {
+        type: "fix",
+        icon: "bi-palette-fill",
+        title: "Full Palette Clickability & Color Removal",
+        desc: "Raised toolbar picker z-index above editor content, removed -webkit-text-fill-color override, and added Remove Text Color, Remove Background, and a quick Clear Colors eraser button.",
+        tag: "Knowledge Base"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-14-v2293",
+    version: "v2.29.3",
+    date: "December 14 2026",
+    isLatest: false,
+    badge: "BUG FIX",
+    title: "Knowledge Base: Saved View Matches Editor Preview 1:1",
+    summary: "Fixed extra spacing and layout discrepancies between the Knowledge Base editor preview and the saved guide view so paragraphs, blank spacer lines, font sizing, and embedded screenshots align identically.",
+    items: [
+      {
+        type: "fix",
+        icon: "bi-aspect-ratio",
+        title: "Consistent Spacing & Layout",
+        desc: "Matched paragraph margins, padding, font size, and line height between the Knowledge Base editor and saved guide viewer, and fixed the image container min-height calculation.",
+        tag: "Knowledge Base"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-14-v2292",
     version: "v2.29.2",
     date: "December 14 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "TOOLS FIX",
     title: "PDF Generators: Independent Save Directory Per Tool",
     summary: "Separated Save Folder Settings across Close Account PDF, Corvia Cancellation PDF, and Patel Processing PDF so each tool remembers its own destination folder independently.",
@@ -4401,7 +4455,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.29.2';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.29.5';
 
   return (
     <div className="announcement-page">
@@ -4744,11 +4798,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.29.2">
+          <div className="logo" title="PH Portal v2.29.5">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.29.2</span>
+              <span className="logo-version">v2.29.5</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -7125,7 +7179,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.29.2';
+      const currentVersion = latestAnnouncement?.version || 'v2.29.5';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7141,7 +7195,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.29.2';
+      const currentVersion = latestAnnouncement?.version || 'v2.29.5';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);
