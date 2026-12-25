@@ -113,10 +113,154 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-26-v2307",
+    version: "v2.30.7",
+    date: "December 26 2026",
+    isLatest: true,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Streamlined Configuration Section",
+    summary: "Removed the redundant Equipment text input from Configuration Information so Equipment is managed cleanly through the top Equipment Type dropdown.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-sliders",
+        title: "Single Equipment Selector",
+        desc: "Removed the duplicate Equipment text box while preserving BUYPASS Merchant ID (MID) input and full live PDF preview.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2306",
+    version: "v2.30.6",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Equipment Type Dropdown",
+    summary: "Converted the Equipment Type selector at the top of Buypass PDF into a compact dropdown menu.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-menu-button-wide-fill",
+        title: "Compact Equipment Dropdown",
+        desc: "Replaced the 5 stacked Equipment Type cards with a dropdown list containing all 5 presets while keeping the Equipment field customizable.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2305",
+    version: "v2.30.5",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Equipment Type Selector",
+    summary: "Added an Equipment Type selection card list at the start of Buypass PDF matching the Corvia Contact Person selector, allowing quick selection across all 5 standard equipment options while keeping the Equipment field editable.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-cpu-fill",
+        title: "5 Quick Equipment Type Presets",
+        desc: "Added radio selection for VERIFONE COMMANDER / RUBY 2 / RUBY CI, FD150 W/ RP10 [BUYPASS], GILBARCO PASSPORT, PAXBROADPOSPAY1.0SMSDWRC [BUYPASS], and Nexgo MFE V201 DwSrsSs [BUYPASS].",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2304",
+    version: "v2.30.4",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Editable Equipment Field Restored",
+    summary: "Restored the editable Equipment input field in Buypass PDF while keeping Network (BUYPASS) and BUYPASS Support ((800) 733-3322) locked.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-pencil-square",
+        title: "Editable Equipment Input",
+        desc: "Added Equipment back to Configuration Information so users can customize it freely while Network and BUYPASS Support stay locked.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2303",
+    version: "v2.30.3",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Simplified EBT Entitlement Toggle",
+    summary: "Kept all standard Buypass entitlements included by default in the table and streamlined the form to a single EBT checkbox that dynamically shows or hides the EBT row below VOYAGER.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-check2-square",
+        title: "Dynamic EBT Table Row",
+        desc: "Checking or unchecking EBT automatically adds or removes the EBT row directly beneath VOYAGER in both the live preview and generated PDF.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2302",
+    version: "v2.30.2",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Locked Network, Equipment & Support Fields",
+    summary: "Locked Network (BUYPASS) and Equipment (VERIFONE COMMANDER / RUBY 2 / RUBY CI) alongside BUYPASS Support ((800) 733-3322), and hid those locked fields from the form inputs for a cleaner workflow.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-lock-fill",
+        title: "Streamlined Form & Locked Template Values",
+        desc: "Automatically populates Network, Equipment, and BUYPASS Support directly on the PDF and live preview without extra form inputs.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2301",
+    version: "v2.30.1",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Buypass PDF: Removed Input Placeholders",
+    summary: "Removed placeholder text from all input fields in the Buypass PDF generator for a cleaner form layout.",
+    items: [
+      {
+        type: "improvement",
+        icon: "bi-input-cursor-text",
+        title: "Clean Empty Fields",
+        desc: "Cleared all placeholder strings across Merchant Information, Configuration Information, and PDF File Name inputs in Buypass PDF.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-26-v2300",
+    version: "v2.30.0",
+    date: "December 26 2026",
+    isLatest: false,
+    badge: "NEW FEATURE",
+    title: "Tools: Buypass PDF Generator",
+    summary: "Added the new Buypass PDF tool matching the BUYPASS VAR PROFILE template with live Merchant ID search auto-fill, locked BUYPASS Support contact, and editable Entitlements checkboxes.",
+    items: [
+      {
+        type: "feature",
+        icon: "bi-file-earmark-check-fill",
+        title: "Buypass PDF Generator",
+        desc: "Supports live MID lookup to auto-populate Merchant Information, keeps BUYPASS Support ((800) 733-3322) locked, allows editing all Configuration and Entitlements checkboxes directly in the form or preview, and saves to its own independent folder.",
+        tag: "Tools"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-17-v2295",
     version: "v2.29.5",
     date: "December 17 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "IMPROVEMENT",
     title: "Tools: Renamed PDF Tool Labels",
     summary: "Updated the Tools tab labels from Close Account PDF Generator to Close Account PDF and from Patel Processing PDF to TID Creation PDF.",
@@ -4455,7 +4599,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.29.5';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.30.7';
 
   return (
     <div className="announcement-page">
@@ -4798,11 +4942,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.29.5">
+          <div className="logo" title="PH Portal v2.30.7">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.29.5</span>
+              <span className="logo-version">v2.30.7</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -7179,7 +7323,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.29.5';
+      const currentVersion = latestAnnouncement?.version || 'v2.30.7';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7195,7 +7339,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.29.5';
+      const currentVersion = latestAnnouncement?.version || 'v2.30.7';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);

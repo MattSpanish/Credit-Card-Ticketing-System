@@ -14796,3 +14796,201 @@ body.dark-mode .shift-filter-btn.shift-filter-afternoon.active {
 .animate__fadeIn {
   animation-name: fadeInBanner;
 }
+
+/* ==========================================
+   BUYPASS PDF GENERATOR STYLES
+   ========================================== */
+.buypass-ent-quick-btn {
+  padding: 3px 9px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+.buypass-ent-quick-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.buypass-entitlements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .buypass-entitlements-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.buypass-ent-check-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg-card);
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  cursor: pointer;
+  user-select: none;
+  margin: 0;
+  transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease);
+}
+
+.buypass-ent-check-card:hover {
+  border-color: rgba(68, 114, 196, 0.55);
+  background: rgba(68, 114, 196, 0.08);
+}
+
+.buypass-ent-check-card input[type="checkbox"] {
+  accent-color: #4472c4;
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* Live Paper Sheet Preview Matching Exact 612 x 792 BUYPASS VAR PROFILE Template */
+.buypass-sheet-paper {
+  position: relative;
+  background: #ffffff;
+  color: #000000;
+  width: 100%;
+  max-width: 530px;
+  aspect-ratio: 612 / 792;
+  border-radius: 2px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  font-family: 'Calibri', 'Arial', sans-serif;
+  container-type: inline-size;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.buypass-tpl-banner {
+  position: absolute;
+  background: #4472c4;
+  color: #ffffff;
+  font-size: 2.2cqw;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  pointer-events: none;
+}
+
+.buypass-tpl-table {
+  position: absolute;
+  border: 1px solid #000000;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.buypass-tpl-table-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #000000;
+  box-sizing: border-box;
+  font-size: 1.8cqw;
+  font-weight: 700;
+  color: #000000;
+  user-select: none;
+}
+
+.buypass-tpl-table-header span {
+  text-decoration: underline;
+  text-underline-offset: 1.5px;
+}
+
+.buypass-tpl-row {
+  display: flex;
+  align-items: stretch;
+  box-sizing: border-box;
+  border-bottom: 1px solid #000000;
+}
+
+.buypass-tpl-row:last-child {
+  border-bottom: none;
+}
+
+.buypass-tpl-cell-left {
+  width: 38.655%;
+  flex-shrink: 0;
+  border-right: 1px solid #000000;
+  box-sizing: border-box;
+  padding: 0 1% 0.25% 1%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  font-size: 1.71cqw;
+  line-height: 1.15;
+  color: #000000;
+  white-space: nowrap;
+}
+
+.buypass-tpl-cell-right {
+  width: 61.345%;
+  flex: 1;
+  box-sizing: border-box;
+  padding: 0 1.1% 0.25% 1.1%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  font-size: 1.71cqw;
+  line-height: 1.15;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.buypass-tpl-ent-row {
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.buypass-tpl-ent-row:hover {
+  background-color: rgba(68, 114, 196, 0.12);
+}
+
+.buypass-tpl-ent-check {
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 4.5%;
+  padding-bottom: 0;
+}
+
+.buypass-tpl-check-svg {
+  width: 2.2cqw;
+  height: 1.9cqw;
+  display: block;
+}
+
+.buypass-tpl-ent-label {
+  padding-bottom: 0.7%;
+}
+
+/* Equipment Type Dropdown */
+.buypass-equipment-select {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.buypass-equipment-select option {
+  background: var(--bg-card, #1e293b);
+  color: var(--text-primary, #f8fafc);
+}

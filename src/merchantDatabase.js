@@ -60,6 +60,82 @@ export function formatPhoneNumber(phoneStr) {
   return phoneStr;
 }
 
+/**
+ * Splits Google Sheets combined address strings like
+ * "928 TELEGRAPH RD, PRICHARD, AL, 36610" or "3710 US HIGHWAY 9, FREEHOLD, 07728"
+ * into { street, city, state, zip }.
+ */
+export function parseMerchantAddressParts(rawAddress, fallbackState = '', fallbackZip = '') {
+  const cleanRaw = (rawAddress || '').trim();
+  const cleanFallbackState = (fallbackState || '').trim().toUpperCase();
+  const rawFallbackZip = (fallbackZip || '').trim();
+
+  if (!cleanRaw) {
+    const normalizedZip = /^\d{4}$/.test(rawFallbackZip)
+      ? rawFallbackZip.padStart(5, '0')
+      : rawFallbackZip;
+    return {
+      street: '',
+      city: '',
+      state: cleanFallbackState,
+      zip: normalizedZip
+    };
+  }
+
+  const parts = cleanRaw
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  let parsedZip = '';
+  let parsedState = '';
+
+  // Check trailing "ST 12345" combined token (e.g. "GA 30301")
+  if (parts.length > 0) {
+    const last = parts[parts.length - 1];
+    const stateZipMatch = last.match(/^([A-Za-z]{2})\s+(\d{4,5}(?:-\d{4})?)$/);
+    if (stateZipMatch) {
+      parsedState = stateZipMatch[1].toUpperCase();
+      parsedZip = stateZipMatch[2];
+      parts.pop();
+    } else if (/^\d{4,5}(?:-\d{4})?$/.test(last)) {
+      parsedZip = last;
+      parts.pop();
+    }
+  }
+
+  // Check trailing 2-letter US state code
+  if (!parsedState && parts.length > 1) {
+    const maybeState = parts[parts.length - 1];
+    if (/^[A-Za-z]{2}$/.test(maybeState)) {
+      parsedState = maybeState.toUpperCase();
+      parts.pop();
+    }
+  }
+
+  let street = '';
+  let city = '';
+  if (parts.length >= 2) {
+    city = parts.pop();
+    street = parts.join(', ');
+  } else if (parts.length === 1) {
+    street = parts[0];
+  }
+
+  const finalState = cleanFallbackState || parsedState;
+  let finalZip = parsedZip || rawFallbackZip;
+  if (/^\d{4}$/.test(finalZip)) {
+    finalZip = finalZip.padStart(5, '0');
+  }
+
+  return {
+    street,
+    city,
+    state: finalState,
+    zip: finalZip
+  };
+}
+
 let cachedMerchants = null;
 let pendingFetch = null;
 

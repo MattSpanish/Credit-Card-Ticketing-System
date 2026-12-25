@@ -15,6 +15,11 @@ export const PDF_TOOL_CONFIGS = {
     id: 'patel-processing-pdf',
     label: 'TID Creation PDF',
     storageKey: 'patel_processing_save_folder_name'
+  },
+  'buypass-pdf': {
+    id: 'buypass-pdf',
+    label: 'Buypass PDF',
+    storageKey: 'buypass_pdf_save_folder_name'
   }
 };
 

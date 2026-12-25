@@ -6,6 +6,7 @@ import {
 } from './closeAccountPdfGenerator';
 import CorviaCancellationTool from './CorviaCancellationTool';
 import PatelProcessingTool from './PatelProcessingTool';
+import BuypassTool from './BuypassTool';
 import {
   PDF_TOOL_CONFIGS,
   getInitialSavedFolderNames,
@@ -312,7 +313,39 @@ export default function ToolsPage({ onBackToDashboard }) {
             </div>
           </div>
         </div>
+
+        <div
+          className={`tool-nav-card ${activeTool === 'buypass-pdf' ? 'active' : ''}`}
+          onClick={() => setActiveTool('buypass-pdf')}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setActiveTool('buypass-pdf');
+            }
+          }}
+        >
+          <div className="tool-card-icon-wrap" style={{ background: 'rgba(68, 114, 196, 0.18)', color: '#60a5fa' }}>
+            <i className="bi bi-file-earmark-check-fill"></i>
+          </div>
+          <div className="tool-card-info">
+            <div className="tool-card-title-row">
+              <h4>Buypass PDF</h4>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {/* Active Tool View: Buypass PDF */}
+      {activeTool === 'buypass-pdf' && (
+        <BuypassTool
+          directoryHandle={directoryHandles['buypass-pdf'] || null}
+          savedFolderName={savedFolderNames['buypass-pdf'] || ''}
+          onOpenFolderSettings={() => setFolderSettingsToolId('buypass-pdf')}
+          showToast={showToast}
+        />
+      )}
 
       {/* Active Tool View: Patel Processing PDF Generator */}
       {activeTool === 'patel-processing-pdf' && (
