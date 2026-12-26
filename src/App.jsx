@@ -4,6 +4,7 @@ import hierarchyImg from './hierarchy.png';
 import teamBanner from './groupcc.jpeg';
 import tatiBanner from './tati2.png';
 import anthonyBanner from './anthony-welcome.jpeg';
+import jahzielBirthdayBanner from './jahziel-birthday.jpeg';
 import appLogo from './logo2.png';
 import ShiftReportPage from './ShiftReportPage';
 import ToolsPage from './ToolsPage';
@@ -113,10 +114,28 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-27-v22715",
+    version: "v2.27.15",
+    date: "December 27 2026",
+    isLatest: true,
+    badge: "BIRTHDAY BANNER",
+    title: "Happy Birthday, Jahziel Ronan!",
+    summary: "Jahziel's birthday poster opens the dashboard slideshow and fills the banner edge to edge.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-image",
+        title: "Jahziel's Birthday Poster",
+        desc: "Added Jahziel's birthday greeting to the dashboard slideshow with the same sizing as Anthony's welcome slide.",
+        tag: "Visual"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-02-v22714",
     version: "v2.27.14",
     date: "December 2 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "HEADER BANNER",
     title: "Welcome to the Team, Anthony!",
     summary: "Anthony's welcome poster is now featured in the dashboard slideshow.",
@@ -4322,7 +4341,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.27.14';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.27.15';
 
   return (
     <div className="announcement-page">
@@ -4665,11 +4684,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.27.14">
+          <div className="logo" title="PH Portal v2.27.15">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.27.14</span>
+              <span className="logo-version">v2.27.15</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -5665,6 +5684,13 @@ function TeamPhotoModal({ onClose }) {
 
 function AppBanner() {
   const slides = [
+    {
+      id: 'birthday-jahziel',
+      src: jahzielBirthdayBanner,
+      alt: 'Happy birthday, Jahziel Ronan! Wishing you a wonderful day filled with joy, success, and laughter!',
+      position: 'center center',
+      size: '100% 100%'
+    },
     {
       id: 'welcome-anthony',
       src: anthonyBanner,
@@ -7046,7 +7072,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.14';
+      const currentVersion = latestAnnouncement?.version || 'v2.27.15';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7062,7 +7088,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.14';
+      const currentVersion = latestAnnouncement?.version || 'v2.27.15';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);
