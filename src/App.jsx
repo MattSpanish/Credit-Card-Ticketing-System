@@ -114,10 +114,28 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-27-v2280",
+    version: "v2.28.0",
+    date: "December 27 2026",
+    isLatest: true,
+    badge: "SCHEDULE PLOTTING",
+    title: "Google Sheets Schedule and Monthly Roster",
+    summary: "Schedule Plotting is view-only and syncs with the team roster in Google Sheets.",
+    items: [
+      {
+        type: "feature",
+        icon: "bi-calendar-week",
+        title: "Personal and Team Schedules",
+        desc: "Browse months and weeks, view personal shifts or the grouped team roster, and open each month at the first roster under its spreadsheet heading.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-27-v22715",
     version: "v2.27.15",
     date: "December 27 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "BIRTHDAY BANNER",
     title: "Happy Birthday, Jahziel Ronan!",
     summary: "Jahziel's birthday poster opens the dashboard slideshow and fills the banner edge to edge.",
@@ -4341,7 +4359,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.27.15';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.28.0';
 
   return (
     <div className="announcement-page">
@@ -4684,11 +4702,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.27.15">
+          <div className="logo" title="PH Portal v2.28.0">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.27.15</span>
+              <span className="logo-version">v2.28.0</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -7072,7 +7090,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.15';
+      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7088,7 +7106,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.27.15';
+      const currentVersion = latestAnnouncement?.version || 'v2.28.0';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);
@@ -7377,6 +7395,7 @@ export default function App() {
           {/* ✅ INDEPENDENT SCHEDULE PLOTTING PAGE (Roster Matrix & Shift Breakdown) */}
           <div style={{ display: currentView === 'schedule' ? 'block' : 'none' }}>
             <SchedulePlottingPage
+              isActive={currentView === 'schedule'}
               onBackToDashboard={() => setCurrentView('dashboard')}
               currentUserName={currentUserName}
             />
