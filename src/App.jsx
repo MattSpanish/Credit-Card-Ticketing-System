@@ -114,10 +114,172 @@ export function stripMonthDayComma(str) {
 
 const ANNOUNCEMENTS_DATA = [
   {
+    id: "rel-2026-12-27-v2336",
+    version: "v2.33.6",
+    date: "December 27 2026",
+    isLatest: true,
+    badge: "BUG FIX",
+    title: "Monthly Roster Start and Name Order",
+    summary: "Selecting a month opens the first roster under that month’s heading in the spreadsheet.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Names in Spreadsheet Order",
+        desc: "The team view follows the selected week’s name order when displaying shift groups.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2335",
+    version: "v2.33.5",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "BUG FIX",
+    title: "Schedule Month and Year Selection",
+    summary: "The month picker uses the year with roster entries when the selected year has none for that month.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Find the Published Roster",
+        desc: "January opens the year covered by the spreadsheet, and partial months show the dates available from Google Sheets.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2334",
+    version: "v2.33.4",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Monthly Team Shift Groups",
+    summary: "The monthly team roster displays names together by shift.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-people-fill",
+        title: "Shift Sections in All Team",
+        desc: "Shift sections update as you select dates or refresh assignments from Google Sheets.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2333",
+    version: "v2.33.3",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "BUG FIX",
+    title: "Schedule Month Headings",
+    summary: "Standalone month headings in the spreadsheet are excluded from the team roster.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Accurate Team Names",
+        desc: "Fixed spreadsheet headings such as January appearing as team members.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2332",
+    version: "v2.33.2",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Schedule Roster Order and Current Week",
+    summary: "All Team follows the spreadsheet roster order, and Week View opens on the current week.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Easier Schedule Navigation",
+        desc: "Monthly names follow their order of appearance in the sheet, and clicking Week View jumps to this week's roster.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2331",
+    version: "v2.33.1",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "IMPROVEMENT",
+    title: "Simpler Schedule Header",
+    summary: "Removed the Open Google Sheet shortcut from the schedule header.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Schedule Header Cleanup",
+        desc: "The schedule header now shows the Dashboard shortcut alongside the schedule title.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2330",
+    version: "v2.33.0",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "SCHEDULE PLOTTING",
+    title: "Redesigned Monthly Schedule",
+    summary: "Pick an agent to see their monthly shifts and days off in a calendar that adapts to phones.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar3-range",
+        title: "Personal Calendars and Team Roster",
+        desc: "Scan the team roster with names pinned while scrolling, or open an agent's calendar for their shift times and days off.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2320",
+    version: "v2.32.0",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "SCHEDULE PLOTTING",
+    title: "Schedule Sync with Google Sheets",
+    summary: "Schedule Plotting reads the team roster from Google Sheets and saves the latest copy in the browser.",
+    items: [
+      {
+        type: "feature",
+        icon: "bi-file-earmark-spreadsheet",
+        title: "Automatic Roster Refresh",
+        desc: "The view-only schedule checks for edits while it is open. Use Refresh Schedule to check immediately.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
+    id: "rel-2026-12-27-v2310",
+    version: "v2.31.0",
+    date: "December 27 2026",
+    isLatest: false,
+    badge: "SCHEDULE PLOTTING",
+    title: "View-Only Schedule with Drag Navigation",
+    summary: "Browse team shifts in a view-only schedule by dragging dates left or right.",
+    items: [
+      {
+        type: "ui",
+        icon: "bi-calendar-week",
+        title: "Drag to Browse Dates",
+        desc: "Drag a date left or right to switch months or weeks in the team schedule.",
+        tag: "Schedule Plotting"
+      }
+    ]
+  },
+  {
     id: "rel-2026-12-27-v2309",
     version: "v2.30.9",
     date: "December 27 2026",
-    isLatest: true,
+    isLatest: false,
     badge: "BUG FIX",
     title: "Birthday Poster Sizing",
     summary: "Jahziel's birthday poster now fills the dashboard banner edge to edge.",
@@ -4636,7 +4798,7 @@ function AnnouncementPanel({ onOpenModal, hideHeader = false }) {
 }
 
 function AnnouncementPage({ onBackToDashboard }) {
-  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.30.9';
+  const currentVersion = ANNOUNCEMENTS_DATA[0]?.version || 'v2.33.6';
 
   return (
     <div className="announcement-page">
@@ -4979,11 +5141,11 @@ function Sidebar({
 
       <div className="sidebar-inner">
         <div className="sidebar-top">
-          <div className="logo" title="PH Portal v2.30.9">
+          <div className="logo" title="PH Portal v2.33.6">
             <img src={appLogo} alt="Logo" className="sidebar-logo-img" />
             <div className="logo-content">
               <span className="logo-text">PH Portal</span>
-              <span className="logo-version">v2.30.9</span>
+              <span className="logo-version">v2.33.6</span>
             </div>
           </div>
           <div className="sidebar-actions">
@@ -7367,7 +7529,7 @@ export default function App() {
   const [showUpdateModal, setShowUpdateModal] = useState(() => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.30.9';
+      const currentVersion = latestAnnouncement?.version || 'v2.33.6';
 
       // Check if user already acknowledged or dismissed this version update
       const isDismissed = localStorage.getItem(`dismissed_update_pop_${currentVersion}`) === 'true';
@@ -7383,7 +7545,7 @@ export default function App() {
   const handleConfirmUpdateModal = (doNotShowAgain) => {
     try {
       const latestAnnouncement = ANNOUNCEMENTS_DATA[0];
-      const currentVersion = latestAnnouncement?.version || 'v2.30.9';
+      const currentVersion = latestAnnouncement?.version || 'v2.33.6';
 
       // Mark this update version as seen and acknowledged so it never pops up again until a new update
       localStorage.setItem('last_seen_update_version', currentVersion);
@@ -7672,6 +7834,7 @@ export default function App() {
           {/* ✅ INDEPENDENT SCHEDULE PLOTTING PAGE (Roster Matrix & Shift Breakdown) */}
           <div style={{ display: currentView === 'schedule' ? 'block' : 'none' }}>
             <SchedulePlottingPage
+              isActive={currentView === 'schedule'}
               onBackToDashboard={() => setCurrentView('dashboard')}
               currentUserName={currentUserName}
             />
